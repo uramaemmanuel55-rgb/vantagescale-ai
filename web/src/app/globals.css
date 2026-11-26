@@ -1,0 +1,141 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050B14;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  border-bottom: 1px solid #17283b;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #00A8FF;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 25px;
+}
+
+.hero {
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  max-width: 900px;
+  margin: auto;
+  line-height: 1.15;
+}
+
+.hero h1 span {
+  color: #00A8FF;
+}
+
+.hero p {
+  color: #aab8c8;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 25px auto;
+}
+
+.button {
+  display: inline-block;
+  background: #008FE0;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.button:hover {
+  background: #00A8FF;
+}
+
+.section {
+  padding: 75px 8%;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.section > p {
+  color: #aab8c8;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.card {
+  background: #0B1F3A;
+  border: 1px solid #17385a;
+  padding: 30px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.card h3 {
+  color: #00A8FF;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #b7c4d3;
+  line-height: 1.7;
+}
+
+.cta {
+  background: #0B1F3A;
+  margin: 60px 8%;
+  padding: 55px 25px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+footer {
+  padding: 35px;
+  text-align: center;
+  border-top: 1px solid #17283b;
+  color: #8293a8;
+  line-height: 2;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px;
+  }
+  nav a {
+    margin-left: 10px;
+    font-size: 13px;
+  }
+  .hero {
+    padding: 90px 20px;
+  }
+}
