@@ -1,54 +1,26 @@
-import { Suspense } from "react";
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-
-async function DashboardContent() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login");
-  }
-
-  async function signOut() {
-    "use server";
-    const supabase = await createClient();
-    await supabase.auth.signOut();
-    redirect("/login");
-  }
-
+export default function DashboardHome() {
   return (
     <>
-      <header>
-        <div className="logo">VantageScale AI</div>
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="button"
-            style={{ border: "none", cursor: "pointer", marginTop: 0 }}
-          >
-            Log out
-          </button>
-        </form>
-      </header>
+      <h1>Welcome to VantageScale AI</h1>
+      <p className="dash-sub">
+        Your business operations hub. Tasks, documents and AI briefs will
+        appear here.
+      </p>
 
-      <section className="section">
-        <h2>Welcome to your dashboard</h2>
-        <p>
-          You are logged in as {user.email}. Your business dashboard is being
-          built.
-        </p>
-      </section>
+      <div className="dash-cards">
+        <div className="dash-card">
+          <div className="label">Open tasks</div>
+          <div className="value">0</div>
+        </div>
+        <div className="dash-card">
+          <div className="label">Documents</div>
+          <div className="value">0</div>
+        </div>
+        <div className="dash-card">
+          <div className="label">AI briefs</div>
+          <div className="value">0</div>
+        </div>
+      </div>
     </>
-  );
-}
-
-export default function DashboardPage() {
-  return (
-    <Suspense fallback={<p style={{ padding: 24 }}>Loading...</p>}>
-      <DashboardContent />
-    </Suspense>
   );
 }

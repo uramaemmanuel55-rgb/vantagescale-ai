@@ -243,3 +243,138 @@ nav {
   align-items: center;
   flex-wrap: wrap;
 }
+
+.dash {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dash-side {
+  width: 240px;
+  background: #0B1F3A;
+  border-right: 1px solid #17385a;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dash-brand {
+  font-size: 20px;
+  font-weight: bold;
+  color: #00A8FF;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.dash-link {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #b7c4d3;
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.dash-link:hover {
+  background: #102a4d;
+  color: #ffffff;
+}
+
+.dash-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.dash-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border-bottom: 1px solid #17283b;
+}
+
+.dash-user {
+  color: #aab8c8;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-signout {
+  background: #008FE0;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dash-content {
+  padding: 28px;
+}
+
+.dash-content h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.dash-sub {
+  color: #aab8c8;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.dash-card {
+  background: #0B1F3A;
+  border: 1px solid #17385a;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.dash-card .label {
+  color: #aab8c8;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.dash-card .value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00A8FF;
+}
+
+@media (max-width: 800px) {
+  .dash {
+    flex-direction: column;
+  }
+  .dash-side {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 12px;
+    border-right: none;
+    border-bottom: 1px solid #17385a;
+    align-items: center;
+  }
+  .dash-brand {
+    margin: 0 10px 0 0;
+    white-space: nowrap;
+  }
+  .dash-content {
+    padding: 20px;
+  }
+  .dash-top {
+    padding: 14px 20px;
+  }
+}
