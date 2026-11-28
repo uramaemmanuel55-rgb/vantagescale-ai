@@ -232,3 +232,14 @@ footer {
   color: #00A8FF;
   text-decoration: none;
 }
+
+header {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}

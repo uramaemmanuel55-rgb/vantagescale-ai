@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <>
@@ -6,6 +8,10 @@ export default function Home() {
         <nav>
           <a href="#features">Features</a>
           <a href="#about">About</a>
+          <Link href="/login">Log in</Link>
+          <Link href="/signup" className="button" style={{ marginTop: 0, marginLeft: 25, padding: "10px 18px" }}>
+            Sign up
+          </Link>
         </nav>
       </header>
 
