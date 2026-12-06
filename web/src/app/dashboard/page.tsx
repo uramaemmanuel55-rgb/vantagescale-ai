@@ -1,3 +1,31 @@
+import { Suspense } from "react";
+import { createClient } from "@/lib/supabase/server";
+
+async function Cards() {
+  const supabase = await createClient();
+  const { count } = await supabase
+    .from("tasks")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "open");
+
+  return (
+    <div className="dash-cards">
+      <div className="dash-card">
+        <div className="label">Open tasks</div>
+        <div className="value">{count ?? 0}</div>
+      </div>
+      <div className="dash-card">
+        <div className="label">Documents</div>
+        <div className="value">0</div>
+      </div>
+      <div className="dash-card">
+        <div className="label">AI briefs</div>
+        <div className="value">0</div>
+      </div>
+    </div>
+  );
+}
+
 export default function DashboardHome() {
   return (
     <>
@@ -7,20 +35,9 @@ export default function DashboardHome() {
         appear here.
       </p>
 
-      <div className="dash-cards">
-        <div className="dash-card">
-          <div className="label">Open tasks</div>
-          <div className="value">0</div>
-        </div>
-        <div className="dash-card">
-          <div className="label">Documents</div>
-          <div className="value">0</div>
-        </div>
-        <div className="dash-card">
-          <div className="label">AI briefs</div>
-          <div className="value">0</div>
-        </div>
-      </div>
+      <Suspense fallback={<p className="dash-sub">Loading...</p>}>
+        <Cards />
+      </Suspense>
     </>
   );
 }
