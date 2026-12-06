@@ -378,3 +378,90 @@ nav {
     padding: 14px 20px;
   }
 }
+
+.task-add {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.task-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: #050B14;
+  border: 1px solid #17385a;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.task-add button {
+  padding: 14px 22px;
+  background: #008FE0;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.task-add button:hover {
+  background: #00A8FF;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #0B1F3A;
+  border: 1px solid #17385a;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.task-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #00A8FF;
+  background: transparent;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-check.is-done {
+  background: #00A8FF;
+}
+
+.task-title {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.task-title.is-done {
+  color: #6f8197;
+  text-decoration: line-through;
+}
+
+.task-del {
+  background: transparent;
+  border: 1px solid #3a4a5e;
+  color: #ff7a7a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
