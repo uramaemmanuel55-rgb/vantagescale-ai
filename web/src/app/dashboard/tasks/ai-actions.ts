@@ -18,7 +18,7 @@ export async function extractTasks(
   const note = String(formData.get("note") ?? "").trim().slice(0, 4000);
   if (!note) return { ok: false, message: "Paste a note or email first." };
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY ?? "").trim();
   if (!apiKey) return { ok: false, message: "AI is not set up yet." };
 
   const supabase = await createClient();
@@ -46,8 +46,13 @@ export async function extractTasks(
         signal: AbortSignal.timeout(25000),
       }
     );
-  } catch {
-    return { ok: false, message: "Could not reach the AI. Please try again." };
+  } catch (e) {
+    const why = e instanceof Error ? `${e.name}: ${e.message}` : "unknown";
+    console.error("Gemini request failed:", why);
+    return {
+      ok: false,
+      message: `Could not reach the AI (${why.slice(0, 120)}).`,
+    };
   }
 
   if (res.status === 429) {
