@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { addTask, toggleTask, deleteTask } from "./actions";
+import NoteBox from "./NoteBox";
 
 async function TaskList() {
   const supabase = await createClient();
@@ -57,6 +58,8 @@ export default function TasksPage() {
         <input name="title" required maxLength={200} placeholder="Add a task..." />
         <button type="submit">Add</button>
       </form>
+
+      <NoteBox />
 
       <Suspense fallback={<p className="dash-sub">Loading tasks...</p>}>
         <TaskList />
