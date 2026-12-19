@@ -513,3 +513,39 @@ nav {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+@media (max-width: 800px) {
+  .dash-side {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 8px;
+  }
+  .dash-brand {
+    width: 100%;
+    margin: 0 0 4px 0;
+  }
+  .dash-link {
+    flex: 1 1 40%;
+    text-align: center;
+    background: #102a4d;
+  }
+  .dash-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .dash-card {
+    padding: 14px;
+  }
+  .dash-card .label {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .dash-card .value {
+    font-size: 26px;
+  }
+  .auth-wrap {
+    min-height: auto;
+    align-items: flex-start;
+    padding-top: 70px;
+  }
+}
