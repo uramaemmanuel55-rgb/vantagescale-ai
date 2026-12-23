@@ -8,6 +8,10 @@ async function Cards() {
     .select("id", { count: "exact", head: true })
     .eq("status", "open");
 
+  const { count: briefCount } = await supabase
+    .from("briefs")
+    .select("id", { count: "exact", head: true });
+
   return (
     <div className="dash-cards">
       <div className="dash-card">
@@ -20,7 +24,7 @@ async function Cards() {
       </div>
       <div className="dash-card">
         <div className="label">AI briefs</div>
-        <div className="value">0</div>
+        <div className="value">{briefCount ?? 0}</div>
       </div>
     </div>
   );

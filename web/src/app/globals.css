@@ -629,3 +629,64 @@ nav {
   color: #ff7a7a;
   font-weight: bold;
 }
+
+.brief-make {
+  margin-bottom: 24px;
+}
+
+.brief-btn {
+  padding: 15px 24px;
+  background: #008FE0;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.brief-btn:hover {
+  background: #00A8FF;
+}
+
+.brief-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.brief-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brief-card {
+  background: #0B1F3A;
+  border: 1px solid #17385a;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.brief-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #aab8c8;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.brief-src {
+  color: #00A8FF;
+}
+
+.brief-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
