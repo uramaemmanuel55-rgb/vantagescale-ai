@@ -36,6 +36,9 @@ async function Shell({ children }: { children: React.ReactNode }) {
         <Link className="dash-link" href="/dashboard/briefs">
           Briefs
         </Link>
+        <Link className="dash-link" href="/dashboard/team">
+          Team
+        </Link>
       </aside>
 
       <div className="dash-main">
