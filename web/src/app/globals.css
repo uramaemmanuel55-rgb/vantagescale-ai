@@ -760,3 +760,131 @@ nav {
   margin-bottom: 12px;
   user-select: all;
 }
+
+.member-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.member-row {
+  background: #050B14;
+  border: 1px solid #17385a;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.member-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.member-email {
+  word-break: break-all;
+}
+
+.member-role {
+  font-size: 12px;
+  color: #00A8FF;
+}
+
+.member-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.team-box .member-remove {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid #ff7a7a;
+  color: #ff7a7a;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.team-box .member-cancel {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid #3a4a5e;
+  color: #b7c4d3;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.member-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.member-row {
+  background: #050B14;
+  border: 1px solid #17385a;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.member-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.member-email {
+  word-break: break-all;
+}
+
+.member-role {
+  font-size: 12px;
+  color: #00A8FF;
+}
+
+.member-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.team-box .member-remove {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid #ff7a7a;
+  color: #ff7a7a;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.team-box .member-cancel {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid #3a4a5e;
+  color: #b7c4d3;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: normal;
+}

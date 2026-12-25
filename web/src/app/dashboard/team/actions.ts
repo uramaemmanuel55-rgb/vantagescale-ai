@@ -11,6 +11,9 @@ function friendly(msg: string): string {
     return "You are in a team with other people. Ask the owner to remove you first.";
   if (msg.includes("only the owner"))
     return "Only the team owner can do that.";
+  if (msg.includes("cannot remove yourself"))
+    return "You cannot remove yourself.";
+  if (msg.includes("not a member")) return "That person is not in your team.";
   if (msg.includes("not logged in")) return "Please log in again.";
   return "Something went wrong. Please try again.";
 }
@@ -41,4 +44,16 @@ export async function newCode(_p: State, _fd: FormData): Promise<State> {
   if (error) return { ok: false, message: friendly(error.message) };
   revalidatePath("/dashboard", "layout");
   return { ok: true, message: "New invite code created. The old code no longer works." };
+}
+
+export async function removeMember(_p: State, fd: FormData): Promise<State> {
+  const target = String(fd.get("target") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(target)) {
+    return { ok: false, message: "Invalid member." };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("remove_workspace_member", { target });
+  if (error) return { ok: false, message: friendly(error.message) };
+  revalidatePath("/dashboard", "layout");
+  return { ok: true, message: "Member removed." };
 }

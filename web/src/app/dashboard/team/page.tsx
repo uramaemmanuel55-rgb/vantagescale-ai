@@ -1,6 +1,14 @@
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import TeamForms from "./TeamForms";
+import MemberList from "./MemberList";
+
+type Member = {
+  member_id: string;
+  member_email: string;
+  member_role: string;
+  joined_at: string;
+};
 
 async function TeamInfo() {
   const supabase = await createClient();
@@ -36,13 +44,23 @@ async function TeamInfo() {
     .select("user_id", { count: "exact", head: true })
     .eq("workspace_id", mem.workspace_id);
 
+  const isOwner = mem.role === "owner";
+  let list: Member[] = [];
+  if (isOwner) {
+    const { data } = await supabase.rpc("list_workspace_members");
+    list = (data ?? []) as Member[];
+  }
+
   return (
-    <TeamForms
-      name={ws?.name ?? "My workspace"}
-      code={ws?.invite_code ?? ""}
-      isOwner={mem.role === "owner"}
-      members={count ?? 1}
-    />
+    <>
+      <TeamForms
+        name={ws?.name ?? "My workspace"}
+        code={ws?.invite_code ?? ""}
+        isOwner={isOwner}
+        members={count ?? 1}
+      />
+      {isOwner && list.length > 0 && <MemberList members={list} />}
+    </>
   );
 }
 
