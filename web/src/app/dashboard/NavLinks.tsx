@@ -26,11 +26,19 @@ const items = [
   },
 ];
 
-export default function NavLinks() {
+const founderItem = {
+  href: "/dashboard/founder",
+  label: "Founder",
+  soon: false,
+  d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+};
+
+export default function NavLinks({ isFounder = false }: { isFounder?: boolean }) {
   const pathname = usePathname();
+  const list = isFounder ? [...items, founderItem] : items;
   return (
     <>
-      {items.map((it) => {
+      {list.map((it) => {
         const active =
           it.href === "/dashboard"
             ? pathname === "/dashboard"

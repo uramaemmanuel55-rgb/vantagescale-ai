@@ -21,6 +21,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
   }
 
   const initial = (user.email ?? "?").charAt(0).toUpperCase();
+  const { data: founderFlag } = await supabase.rpc("is_founder");
 
   return (
     <div className="dx">
@@ -32,7 +33,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
             <div className="dx-tag">Automate · Optimize · Scale</div>
           </div>
         </div>
-        <NavLinks />
+        <NavLinks isFounder={founderFlag === true} />
       </aside>
 
       <div className="dx-main">
