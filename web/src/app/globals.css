@@ -888,3 +888,270 @@ nav {
   font-size: 14px;
   font-weight: normal;
 }
+
+/* ===== LIGHT THEME FOR THE DASHBOARD ===== */
+.dash {
+  background: #F4F6FA;
+  color: #0F172A;
+}
+
+.dash .dash-side {
+  background: #FFFFFF;
+  border-right: 1px solid #E3E8F0;
+}
+
+.dash .dash-brand {
+  color: #2563EB;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.dash .dash-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #475569;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.dash .dash-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.dash .dash-link:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.dash .dash-link.active {
+  background: #EAF1FF;
+  color: #1D4ED8;
+}
+
+.dash .dash-top {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E3E8F0;
+}
+
+.dash-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dash-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2563EB;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.dash .dash-user {
+  color: #475569;
+}
+
+.dash .dash-signout {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+}
+
+.dash .dash-signout:hover {
+  background: #F1F5F9;
+}
+
+.dash .dash-content h1 {
+  color: #0F172A;
+  letter-spacing: -0.5px;
+}
+
+.dash .dash-sub {
+  color: #5B6B82;
+}
+
+.dash .dash-card,
+.dash .task-item,
+.dash .note-box,
+.dash .team-box,
+.dash .brief-card {
+  background: #FFFFFF;
+  border: 1px solid #E3E8F0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.dash .dash-card .label {
+  color: #5B6B82;
+}
+
+.dash .dash-card .value {
+  color: #2563EB;
+}
+
+.dash .task-add input,
+.dash .task-add select,
+.dash .task-add input[type="date"],
+.dash .note-box textarea,
+.dash .team-box input {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  color-scheme: light;
+}
+
+.dash input::placeholder,
+.dash textarea::placeholder {
+  color: #94A3B8;
+}
+
+.dash .task-add button,
+.dash .note-box button,
+.dash .team-box button,
+.dash .brief-btn {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.dash .task-add button:hover,
+.dash .note-box button:hover,
+.dash .team-box button:hover,
+.dash .brief-btn:hover {
+  background: #1D4ED8;
+}
+
+.dash .note-box label,
+.dash .team-box label {
+  color: #475569;
+  font-weight: 600;
+}
+
+.dash .task-title {
+  color: #0F172A;
+}
+
+.dash .task-title.is-done {
+  color: #94A3B8;
+}
+
+.dash .task-check {
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
+.dash .task-check.is-done {
+  background: #2563EB;
+}
+
+.dash .task-del {
+  background: #FFFFFF;
+  border: 1px solid #FCA5A5;
+  color: #DC2626;
+}
+
+.dash .task-del:hover {
+  background: #FEF2F2;
+}
+
+.dash .pri-high {
+  color: #B91C1C;
+  border-color: #FCA5A5;
+  background: #FEE2E2;
+}
+
+.dash .pri-medium {
+  color: #B45309;
+  border-color: #FCD34D;
+  background: #FEF3C7;
+}
+
+.dash .pri-low {
+  color: #15803D;
+  border-color: #86EFAC;
+  background: #DCFCE7;
+}
+
+.dash .due {
+  color: #5B6B82;
+}
+
+.dash .due.overdue {
+  color: #DC2626;
+}
+
+.dash .auth-msg.auth-error {
+  color: #DC2626;
+}
+
+.dash .auth-msg.auth-ok {
+  color: #15803D;
+}
+
+.dash .team-name {
+  color: #0F172A;
+}
+
+.dash .code-pill {
+  background: #EEF4FF;
+  border: 1px dashed #93B4F5;
+  color: #1D4ED8;
+}
+
+.dash .member-row {
+  background: #F8FAFC;
+  border: 1px solid #E3E8F0;
+}
+
+.dash .member-role {
+  color: #2563EB;
+}
+
+.dash .team-box .member-remove {
+  background: #FFFFFF;
+  border: 1px solid #FCA5A5;
+  color: #DC2626;
+}
+
+.dash .team-box .member-cancel,
+.dash .team-box .team-alt {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #475569;
+}
+
+.dash .brief-head {
+  color: #5B6B82;
+}
+
+.dash .brief-src {
+  color: #2563EB;
+}
+
+.dash .brief-body {
+  color: #0F172A;
+}
+
+@media (max-width: 800px) {
+  .dash .dash-side {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E3E8F0;
+  }
+  .dash .dash-link {
+    background: #F8FAFC;
+    border: 1px solid #E3E8F0;
+    justify-content: center;
+  }
+  .dash .dash-link.active {
+    background: #EAF1FF;
+    border-color: #BFD3FB;
+  }
+}

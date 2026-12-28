@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import NavLinks from "./NavLinks";
 
 async function Shell({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -20,30 +20,21 @@ async function Shell({ children }: { children: React.ReactNode }) {
     redirect("/login");
   }
 
+  const initial = (user.email ?? "?").charAt(0).toUpperCase();
+
   return (
     <div className="dash">
       <aside className="dash-side">
         <div className="dash-brand">VantageScale AI</div>
-        <Link className="dash-link" href="/dashboard">
-          Home
-        </Link>
-        <Link className="dash-link" href="/dashboard/tasks">
-          Tasks
-        </Link>
-        <Link className="dash-link" href="/dashboard/documents">
-          Documents
-        </Link>
-        <Link className="dash-link" href="/dashboard/briefs">
-          Briefs
-        </Link>
-        <Link className="dash-link" href="/dashboard/team">
-          Team
-        </Link>
+        <NavLinks />
       </aside>
 
       <div className="dash-main">
         <div className="dash-top">
-          <span className="dash-user">{user.email}</span>
+          <div className="dash-who">
+            <span className="dash-avatar">{initial}</span>
+            <span className="dash-user">{user.email}</span>
+          </div>
           <form action={signOut}>
             <button type="submit" className="dash-signout">
               Log out
