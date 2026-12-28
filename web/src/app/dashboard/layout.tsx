@@ -23,25 +23,32 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const initial = (user.email ?? "?").charAt(0).toUpperCase();
 
   return (
-    <div className="dash">
-      <aside className="dash-side">
-        <div className="dash-brand">VantageScale AI</div>
+    <div className="dx">
+      <aside className="dx-side">
+        <div className="dx-logo">
+          <span className="dx-mark">V</span>
+          <div>
+            <div className="dx-name">VantageScale AI</div>
+            <div className="dx-tag">Automate · Optimize · Scale</div>
+          </div>
+        </div>
         <NavLinks />
       </aside>
 
-      <div className="dash-main">
-        <div className="dash-top">
-          <div className="dash-who">
-            <span className="dash-avatar">{initial}</span>
-            <span className="dash-user">{user.email}</span>
+      <div className="dx-main">
+        <header className="dx-top">
+          <span className="dx-mbrand">VantageScale AI</span>
+          <div className="dx-who">
+            <span className="dx-avatar">{initial}</span>
+            <span className="dx-email">{user.email}</span>
           </div>
           <form action={signOut}>
-            <button type="submit" className="dash-signout">
+            <button type="submit" className="dx-out">
               Log out
             </button>
           </form>
-        </div>
-        <div className="dash-content">{children}</div>
+        </header>
+        <div className="dx-content">{children}</div>
       </div>
     </div>
   );

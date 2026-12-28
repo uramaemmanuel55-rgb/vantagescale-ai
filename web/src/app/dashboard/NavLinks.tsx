@@ -4,22 +4,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const items = [
-  { href: "/dashboard", label: "Home", d: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" },
+  { href: "/dashboard", label: "Home", soon: false, d: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" },
   {
     href: "/dashboard/tasks",
     label: "Tasks",
+    soon: false,
     d: "M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",
   },
-  {
-    href: "/dashboard/documents",
-    label: "Documents",
-    d: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h8",
-  },
-  { href: "/dashboard/briefs", label: "Briefs", d: "M4 6h16M4 12h16M4 18h10" },
+  { href: "/dashboard/briefs", label: "Briefs", soon: false, d: "M4 6h16M4 12h16M4 18h10" },
   {
     href: "/dashboard/team",
     label: "Team",
+    soon: false,
     d: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
+  },
+  {
+    href: "/dashboard/documents",
+    label: "Docs",
+    soon: true,
+    d: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h8",
   },
 ];
 
@@ -36,7 +39,7 @@ export default function NavLinks() {
           <Link
             key={it.href}
             href={it.href}
-            className={active ? "dash-link active" : "dash-link"}
+            className={active ? "dx-link active" : "dx-link"}
           >
             <svg
               viewBox="0 0 24 24"
@@ -50,6 +53,7 @@ export default function NavLinks() {
               <path d={it.d} />
             </svg>
             <span>{it.label}</span>
+            {it.soon && <span className="dx-soon">Soon</span>}
           </Link>
         );
       })}
