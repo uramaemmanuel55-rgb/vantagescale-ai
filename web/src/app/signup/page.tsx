@@ -25,7 +25,11 @@ export default function SignUpPage() {
 
     setLoading(true);
     const supabase = createClient();
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+    });
     setLoading(false);
 
     if (error) {
@@ -37,7 +41,9 @@ export default function SignUpPage() {
       router.push("/dashboard");
       router.refresh();
     } else {
-      setMessage("Account created. Check your email to confirm it, then log in.");
+      setMessage(
+        `Almost done! We sent a confirmation email to ${email}. Open it and tap the link. You will be taken straight into the app. If you do not see it, check your spam folder.`
+      );
     }
   }
 

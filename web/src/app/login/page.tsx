@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -11,6 +11,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    const confirmed = new URLSearchParams(window.location.search).get("confirmed");
+    if (confirmed === "1") {
+      setNotice("Your email is confirmed. Log in with your email and password.");
+    }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -38,6 +46,8 @@ export default function LoginPage() {
       <div className="auth-card">
         <h1>Welcome back</h1>
         <p className="sub">Log in to VantageScale AI.</p>
+
+        {notice && <p className="auth-msg auth-ok" style={{ marginTop: 0, marginBottom: 16 }}>{notice}</p>}
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="email">Email</label>
