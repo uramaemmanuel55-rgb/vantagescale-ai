@@ -1,3 +1,5 @@
+import AssistantWidget from "@/components/AssistantWidget";
+
 import Link from "next/link";
 
 export default function Home() {
@@ -91,6 +93,7 @@ export default function Home() {
         <br />
         © 2026 VantageScale AI. All rights reserved.
       </footer>
+      <AssistantWidget />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import NavLinks from "./NavLinks";
+import AssistantWidget from "@/components/AssistantWidget";
 
 async function Shell({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -51,6 +52,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
         </header>
         <div className="dx-content">{children}</div>
       </div>
+      <AssistantWidget loggedIn />
     </div>
   );
 }
