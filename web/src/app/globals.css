@@ -2060,3 +2060,60 @@ nav {
     height: min(480px, calc(100vh - 190px));
   }
 }
+
+/* ===== TASKS: ASSIGN AND PROGRESS (tk) ===== */
+.task-add select[name="assignee"] {
+  flex: 1 1 100%;
+}
+
+.tk-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 16px;
+}
+
+.tk-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #223557;
+  color: #A9B8D0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tk-tab.on {
+  background: #1E5BFF;
+  border-color: #1E5BFF;
+  color: #FFFFFF;
+}
+
+.tk-prog {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #234A9C;
+  background: rgba(47, 123, 255, 0.14);
+  color: #6EA2FF;
+}
+
+.tk-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.tk-start {
+  background: transparent;
+  border: 1px solid #234A9C;
+  color: #6EA2FF;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  width: 100%;
+}
+
+.tk-start:hover {
+  background: rgba(47, 123, 255, 0.12);
+}

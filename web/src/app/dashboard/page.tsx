@@ -51,14 +51,14 @@ async function HomeContent() {
 
   const [openRes, doneRes, briefRes, memberRes, openList, recentTasks, recentBriefs] =
     await Promise.all([
-      supabase.from("tasks").select("id", { count: "exact", head: true }).eq("status", "open"),
+      supabase.from("tasks").select("id", { count: "exact", head: true }).neq("status", "done"),
       supabase.from("tasks").select("id", { count: "exact", head: true }).eq("status", "done"),
       supabase.from("briefs").select("id", { count: "exact", head: true }),
       supabase.from("workspace_members").select("user_id", { count: "exact", head: true }),
       supabase
         .from("tasks")
         .select("id, title, priority, due_date, status, created_at")
-        .eq("status", "open")
+        .neq("status", "done")
         .order("due_date", { ascending: true, nullsFirst: false })
         .limit(5),
       supabase

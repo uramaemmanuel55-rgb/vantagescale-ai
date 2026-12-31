@@ -66,7 +66,7 @@ export async function generateBrief() {
   const { data } = await supabase
     .from("tasks")
     .select("title, priority, due_date")
-    .eq("status", "open")
+    .neq("status", "done")
     .order("due_date", { ascending: true, nullsFirst: false })
     .limit(50);
 
