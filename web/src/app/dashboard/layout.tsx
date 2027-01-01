@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import NavLinks from "./NavLinks";
+import ReminderBell from "./ReminderBell";
 import AssistantWidget from "@/components/AssistantWidget";
 
 async function Shell({ children }: { children: React.ReactNode }) {
@@ -24,6 +25,30 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const initial = (user.email ?? "?").charAt(0).toUpperCase();
   const { data: founderFlag } = await supabase.rpc("is_founder");
 
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date());
+  const tom = new Date(today + "T00:00:00Z");
+  tom.setUTCDate(tom.getUTCDate() + 1);
+  const tomorrow = tom.toISOString().slice(0, 10);
+  const { data: dueRows } = await supabase
+    .from("tasks")
+    .select("id, title, due_date")
+    .neq("status", "done")
+    .not("due_date", "is", null)
+    .lte("due_date", tomorrow)
+    .or(`assignee_id.eq.${user.id},and(user_id.eq.${user.id},assignee_id.is.null)`)
+    .order("due_date", { ascending: true })
+    .limit(20);
+  const reminders = (dueRows ?? []).map((t) => ({
+    id: t.id as string,
+    title: t.title as string,
+    due_date: t.due_date as string,
+    kind: (t.due_date < today ? "overdue" : t.due_date === today ? "today" : "tomorrow") as
+      | "overdue"
+      | "today"
+      | "tomorrow",
+  }));
+
+
   return (
     <div className="dx">
       <aside className="dx-side">
@@ -40,6 +65,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
       <div className="dx-main">
         <header className="dx-top">
           <span className="dx-mbrand">VantageScale AI</span>
+          <ReminderBell items={reminders} />
           <div className="dx-who">
             <span className="dx-avatar">{initial}</span>
             <span className="dx-email">{user.email}</span>

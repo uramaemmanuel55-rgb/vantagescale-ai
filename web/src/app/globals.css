@@ -2117,3 +2117,120 @@ nav {
 .tk-start:hover {
   background: rgba(47, 123, 255, 0.12);
 }
+
+/* ===== REMINDER BELL (rb) ===== */
+.rb-wrap {
+  position: relative;
+  margin-left: auto;
+  margin-right: 12px;
+}
+
+.dx-top .dx-who {
+  margin-left: 0;
+}
+
+.rb-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #0D1A31;
+  border: 1px solid #223557;
+  color: #C5D2E6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rb-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #E5484D;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rb-panel {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  z-index: 50;
+  width: min(340px, calc(100vw - 32px));
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #0D1A31;
+  border: 1px solid #1B3366;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  padding: 14px;
+}
+
+.rb-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.rb-title button {
+  background: transparent;
+  border: none;
+  color: #C5D2E6;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.rb-empty {
+  color: #8FA3C2;
+  font-size: 14px;
+}
+
+.rb-group {
+  margin-top: 10px;
+}
+
+.rb-label {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rb-overdue { color: #FF7A7A; }
+.rb-today { color: #FFC94D; }
+.rb-tomorrow { color: #6EA2FF; }
+
+.rb-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: #0A1426;
+  margin-bottom: 6px;
+  color: #E6EDF7;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.rb-item span:first-child {
+  word-break: break-word;
+}
+
+.rb-date {
+  color: #8FA3C2;
+  font-size: 12px;
+  flex-shrink: 0;
+}
