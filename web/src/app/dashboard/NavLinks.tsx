@@ -11,6 +11,7 @@ const items = [
     soon: false,
     d: "M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",
   },
+  { href: "/dashboard/workflows", label: "Workflows", soon: false, d: "M13 2L3 14h9l-1 8 10-12h-9l1-8z" },
   { href: "/dashboard/briefs", label: "Briefs", soon: false, d: "M4 6h16M4 12h16M4 18h10" },
   {
     href: "/dashboard/team",

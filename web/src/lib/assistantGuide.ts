@@ -13,6 +13,7 @@ WHAT WORKS TODAY
 - Team: invite staff with an invite code so everyone shares one task list. The owner can rename the team, make a new invite code, and remove members. Joining a team moves your own tasks into that team.
 - Home: shows counts of open tasks, completed tasks, briefs and team members, plus recent activity.
 - Calendar: a month view of task due dates. Tap a day to see the tasks due that day.
+- Workflows: describe a process in plain words, then tap Run now. The AI creates the tasks, assigns them to team members, sets priorities and due dates, and saves a run history. Automations can be paused or deleted. Running automatically on a schedule is coming soon.
 - The app works on phones and computers.
 
 COMING SOON, NOT AVAILABLE YET

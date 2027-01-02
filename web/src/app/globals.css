@@ -2371,3 +2371,126 @@ nav {
     font-size: 14px;
   }
 }
+
+/* ===== WORKFLOWS (wf) ===== */
+.team-box textarea {
+  width: 100%;
+  padding: 14px;
+  background: #050B14;
+  border: 1px solid #17385a;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.wf-card {
+  margin-bottom: 14px;
+}
+
+.wf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wf-head h3 {
+  font-size: 18px;
+  color: #FFFFFF;
+}
+
+.wf-badge {
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #3A4A5E;
+  color: #C5D2E6;
+  text-transform: uppercase;
+}
+
+.wf-badge.on {
+  color: #34D399;
+  border-color: #1B6B52;
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.wf-text {
+  margin: 10px 0 14px;
+  color: #C5D2E6;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.wf-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wf-run {
+  padding: 11px 20px;
+  background: #1E5BFF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.wf-run:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wf-alt {
+  padding: 11px 18px;
+  background: transparent;
+  color: #C5D2E6;
+  border: 1px solid #3A4A5E;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.wf-del {
+  color: #FF7A7A;
+  border-color: #6B2A2A;
+}
+
+.wf-run-row {
+  border-top: 1px solid #16233B;
+  padding: 14px 0;
+}
+
+.wf-res {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.wf-res.ok {
+  color: #34D399;
+}
+
+.wf-res.bad {
+  color: #FF7A7A;
+}
+
+.wf-log {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #8FA3C2;
+  background: #0A1426;
+  border: 1px solid #16233B;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
