@@ -2234,3 +2234,140 @@ nav {
   font-size: 12px;
   flex-shrink: 0;
 }
+
+/* ===== CALENDAR (cal) ===== */
+.cal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cal-head h3 {
+  font-size: 20px;
+  color: #FFFFFF;
+}
+
+.cal-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.cal-nav a {
+  min-width: 40px;
+  height: 38px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #223557;
+  border-radius: 10px;
+  color: #C5D2E6;
+  text-decoration: none;
+  font-weight: 600;
+  background: #0A1426;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #6F84A6;
+  padding: 4px 0;
+}
+
+.cal-blank {
+  min-height: 62px;
+}
+
+.cal-day {
+  position: relative;
+  min-height: 62px;
+  border: 1px solid #16233B;
+  border-radius: 10px;
+  background: #0A1426;
+  color: #E6EDF7;
+  text-decoration: none;
+  padding: 7px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-num {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.cal-day.is-today {
+  border-color: #2F7BFF;
+}
+
+.cal-day.is-today .cal-num {
+  color: #6EA2FF;
+}
+
+.cal-day.is-sel {
+  background: #10234A;
+  border-color: #2F7BFF;
+  box-shadow: 0 0 0 1px #2F7BFF inset;
+}
+
+.cal-dots {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pri-dot-high { background: #FF6B6B; }
+.pri-dot-medium { background: #FFC94D; }
+.pri-dot-low { background: #34D399; }
+.cal-dot.done { opacity: 0.35; }
+
+.cal-more {
+  font-size: 10px;
+  color: #8FA3C2;
+}
+
+.cal-all {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 10px;
+  color: #34D399;
+}
+
+.cal-done {
+  color: #6F84A6;
+  text-decoration: line-through;
+}
+
+@media (max-width: 800px) {
+  .cal-grid {
+    gap: 4px;
+  }
+  .cal-blank,
+  .cal-day {
+    min-height: 52px;
+  }
+  .cal-num {
+    font-size: 14px;
+  }
+}

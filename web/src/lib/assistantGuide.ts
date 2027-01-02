@@ -12,6 +12,7 @@ WHAT WORKS TODAY
 - Briefs: tap "Write today's brief" on the Briefs page. The AI summarises open tasks into three parts: overdue, do first today, and coming up.
 - Team: invite staff with an invite code so everyone shares one task list. The owner can rename the team, make a new invite code, and remove members. Joining a team moves your own tasks into that team.
 - Home: shows counts of open tasks, completed tasks, briefs and team members, plus recent activity.
+- Calendar: a month view of task due dates. Tap a day to see the tasks due that day.
 - The app works on phones and computers.
 
 COMING SOON, NOT AVAILABLE YET
